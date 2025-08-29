@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marvel Movies</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="./styile.css">
+  <!-- Font Awesome for icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+
+<body class="bg-black text-white font-sans">
+
+  <!-- Navbar -->
+  <header class="bg-[#1a1a1a] sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto flex items-center justify-between py-3 px-6">
+      <!-- Left -->
+      <div class="flex items-center space-x-4">
+        <a href="#" class="text-sm hover:underline">LOG IN</a>
+        <span>|</span>
+        <a href="#" class="text-sm hover:underline">SIGN UP</a>
+      </div>
+
+      <!-- Logo -->
+      <div>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/b/b9/Marvel_Logo.svg" alt="Marvel Logo" class="h-10">
+      </div>
+
+      <!-- Right -->
+      <div class="hidden md:flex items-center space-x-6">
+        <a href="#" class="text-sm">MARVEL UNLIMITED
+          <span class="bg-red-600 text-xs px-2 py-0.5 rounded">SUBSCRIBE</span>
+        </a>
+        <button>
+          <svg class="h-5 w-5" fill="white" viewBox="0 0 24 24">
+            <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <button id="menu-btn" class="md:hidden text-white focus:outline-none">
+        <svg class="h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Nav Menu -->
+    <nav id="menu" class="bg-black md:block hidden">
+      <ul
+        class="flex flex-col md:flex-row md:justify-center space-y-2 md:space-y-0 md:space-x-8 py-2 text-sm font-semibold">
+        <li><a href="#" class="hover:text-red-600">NEWS</a></li>
+        <li><a href="#" class="hover:text-red-600">COMICS</a></li>
+        <li><a href="#" class="hover:text-red-600">CHARACTERS</a></li>
+        <li><a href="#" class="hover:text-red-600">MOVIES</a></li>
+        <li><a href="#" class="hover:text-red-600">TV SHOWS</a></li>
+        <li><a href="#" class="hover:text-red-600">GAMES</a></li>
+        <li><a href="#" class="hover:text-red-600">VIDEOS</a></li>
+        <li><a href="#" class="hover:text-red-600">MORE</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!--Video -->
+  <section class="relative h-[100vh] w-full overflow-hidden">
+    <!-- Background Video -->
+    <video id="heroVideo" autoplay loop muted playsinline
+      class="absolute inset-0 w-full h-full object-cover opacity-70">
+      <source src="./Marvel Opening Theme.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+
+    <!-- Overlay Content -->
+    <div class="absolute inset-0 flex flex-col justify-center items-center text-center text-white px-4">
+      <h2 class="text-4xl md:text-6xl font-bold">MOVIES</h2>
+      <p class="mt-3 text-gray-300 text-base md:text-lg max-w-2xl">
+        Journey into the cosmic depths of the mighty Marvel Cinematic Universe!
+      </p>
+    </div>
+
+    <!-- Sound Toggle Button -->
+    <button onclick="toggleSound()"
+      class="absolute bottom-6 right-6 bg-red-600 px-4 py-2 rounded-lg text-sm font-semibold hover:bg-red-700 transition">
+      🔊 Toggle Sound
+    </button>
+  </section>
+
+  <!-- Movies Grid Section -->
+  <section class="bg-white text-black py-12">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="text-2xl md:text-3xl font-bold mb-8"> NEW MARVEL MOVIES</h2>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
+
+        <!-- Movie Card 1-->
+        <div class="text-center transform transition duration-300 hover:scale-105 hover:shadow-2xl">
+          <img src="./images/fantastic4.jpg" alt="Fantastic Four" class="rounded-lg shadow-lg h-80 w-full object-cover">
+          <h3 class="mt-3 text-sm font-semibold">The Fantastic Four: First Steps</h3>
+          <p class="text-xs text-gray-500">2025</p>
+        </div>
+
+        <!-- Movie Card 2-->
+        <div class="text-center transform transition duration-300 hover:scale-105 hover:shadow-2xl">
+          <img src="./images/new avengers.jpg" alt="Thunderbolts" class="rounded-lg shadow-lg h-80 w-full object-cover">
+          <h3 class="mt-3 text-sm font-semibold">Thunderbolts*</h3>
+          <p class="text-xs text-gray-500">2025</p>
+        </div>
+
+        <!-- Movie Card 3 -->
+        <div class="text-center transform transition duration-300 hover:scale-105 hover:shadow-2xl">
+          <img src="./images/brave new world.jpg" alt="Captain America"
+            class="rounded-lg shadow-lg h-80 w-full object-cover">
+          <h3 class="mt-3 text-sm font-semibold">Captain America: Brave New World</h3>
+          <p class="text-xs text-gray-500">2025</p>
+        </div>
+
+        <!-- Movie Card 4-->
+        <div class="text-center transform transition duration-300 hover:scale-105 hover:shadow-2xl">
+          <img src="./images/doomday.jpg" alt="Deadpool & Wolverine"
+            class="rounded-lg shadow-lg h-80 w-full object-cover">
+          <h3 class="mt-3 text-sm font-semibold">Avengers: Doomsday</h3>
+          <p class="text-xs text-gray-500">2026</p>
+        </div>
+
+        <!-- Movie Card 5-->
+        <div class="text-center transform transition duration-300 hover:scale-105 hover:shadow-2xl">
+          <img src="./images/brand new day.jpg" alt="" class="rounded-lg shadow-lg h-80 w-full object-cover">
+          <h3 class="mt-3 text-sm font-semibold">Spider-Man: Brand New Day</h3>
+          <p class="text-xs text-gray-500">2026</p>
+        </div>
+
+        <!-- Movie Card 6-->
+        <div class="text-center transform transition duration-300 hover:scale-105 hover:shadow-2xl">
+          <img src="./images/secret war.jpg" alt=""
+            class="rounded-lg shadow-lg h-80 w-full object-cover">
+          <h3 class="mt-3 text-sm font-semibold"> Avengers: Secret Wars</h3>
+          <p class="text-xs text-gray-500">2027</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+
+
+
+
+  <!-- Movies Grid Section -->
+  <section class="bg-white text-black py-12">
+    <div class="max-w-7xl mx-auto px-6">
+      <h2 class="text-2xl md:text-3xl font-bold mb-8">MARVEL MOVIES</h2>
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
+
+        <!-- Movie Card 1-->
+        <div class="text-center transform transition duration-300 hover:scale-105 hover:shadow-2xl">
+          <img src="./images/deadpool.jpg" alt="secret war" class="rounded-lg shadow-lg h-80 w-full object-cover">
+          <h3 class="mt-3 text-sm font-semibold"> Deadpool & Wolverine</h3>
+          <!-- <p class="text-xs text-gray-500">2025</p> -->
+        </div>
+
+        <!-- Movie Card 2-->
+        <div class="text-center transform transition duration-300 hover:scale-105 hover:shadow-2xl">
+          <img src="./images/the marvels.jpg" alt="doomsday" class="rounded-lg shadow-lg h-80 w-full object-cover">
+          <h3 class="mt-3 text-sm font-semibold">The Marvels</h3>
+          <!-- <p class="text-xs text-gray-500">2025</p> -->
+        </div>
+
+        <!-- Movie Card 3 -->
+        <div class="text-center transform transition duration-300 hover:scale-105 hover:shadow-2xl">
+          <img src="./images/eternals.jpg" alt="eternals"
+            class="rounded-lg shadow-lg h-80 w-full object-cover">
+          <h3 class="mt-3 text-sm font-semibold">Avengers Eternals</h3>
+          <!-- <p class="text-xs text-gray-500">2025</p> -->
+        </div>
+
+        <!-- Movie Card 4-->
+        <div class="text-center transform transition duration-300 hover:scale-105 hover:shadow-2xl">
+          <img src="./images/shangi chi.jpg" alt="shangchi"
+            class="rounded-lg shadow-lg h-80 w-full object-cover">
+          <h3 class="mt-3 text-sm font-semibold">Shang Chi</h3>
+          <!-- <p class="text-xs text-gray-500">2024</p> -->
+        </div>
+
+        <!-- Movie Card 5-->
+        <div class="text-center transform transition duration-300 hover:scale-105 hover:shadow-2xl">
+          <img src="./images/guardians.jpg" alt="" class="rounded-lg shadow-lg h-80 w-full object-cover">
+          <h3 class="mt-3 text-sm font-semibold">Guardians of the Galaxy Vol. 3</h3>
+          <!-- <p class="text-xs text-gray-500">2023</p> -->
+        </div>
+
+        <!-- Movie Card 6-->
+        <div class="text-center transform transition duration-300 hover:scale-105 hover:shadow-2xl">
+          <img src="./images/blade.jpg" alt="Blade"
+            class="rounded-lg shadow-lg h-80 w-full object-cover">
+          <h3 class="mt-3 text-sm font-semibold">Blade  </h3>
+          <!-- <p class="text-xs text-gray-500">2023</p> -->
+        </div>
+
+      </div>
+    </div>
+  </section>
+  
+
+
+  <!-- Movies Grid Section -->
+  <section class="bg-white text-black py-12">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-6">
+
+        <!-- Movie Card 1-->
+        <div class="text-center transform transition duration-300 hover:scale-105 hover:shadow-2xl">
+          <img src="./images/doctor strange.jpg" alt="Fantastic Four" class="rounded-lg shadow-lg h-80 w-full object-cover">
+          <h3 class="mt-3 text-sm font-semibold">Doctor Strange in the Multiverse of Madness</h3>
+        </div>
+
+        <!-- Movie Card 2-->
+        <div class="text-center transform transition duration-300 hover:scale-105 hover:shadow-2xl">
+          <img src="./images/loki.jpg" alt="Thunderbolts" class="rounded-lg shadow-lg h-80 w-full object-cover">
+          <h3 class="mt-3 text-sm font-semibold">LOKI</h3>
+        </div>
+
+        <!-- Movie Card 3 -->
+        <div class="text-center transform transition duration-300 hover:scale-105 hover:shadow-2xl">
+          <img src="./images/moonknight.jpg" alt="Captain America"
+            class="rounded-lg shadow-lg h-80 w-full object-cover">
+          <h3 class="mt-3 text-sm font-semibold">Moonknight</h3>
+        </div>
+
+        <!-- Movie Card 4-->
+        <div class="text-center transform transition duration-300 hover:scale-105 hover:shadow-2xl">
+          <img src="./images/thor.jpg" alt="Deadpool & Wolverine"
+            class="rounded-lg shadow-lg h-80 w-full object-cover">
+          <h3 class="mt-3 text-sm font-semibold">Thor: Love and Thunder</h3>
+        </div>
+
+        <!-- Movie Card 5-->
+        <div class="text-center transform transition duration-300 hover:scale-105 hover:shadow-2xl">
+          <img src="./images/no way home.jpg" alt="The Marvels" class="rounded-lg shadow-lg h-80 w-full object-cover">
+          <h3 class="mt-3 text-sm font-semibold">Spider-Man : No Way Home</h3>
+        </div>
+
+        <!-- Movie Card 6-->
+        <div class="text-center transform transition duration-300 hover:scale-105 hover:shadow-2xl">
+          <img src="./images/ms marvel.jpg" alt="Guardians of the Galaxy Vol. 3"
+            class="rounded-lg shadow-lg h-80 w-full object-cover">
+          <h3 class="mt-3 text-sm font-semibold">Ms.Marvel</h3>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+<!-- marvel music -->
+
+<body class="bg-white text-black font-sans">
+
+  <div class="container mx-auto px-6 py-10">
+    <!-- Heading -->
+    <h1 class="text-2xl font-extrabold mb-6">MARVEL MUSIC PLAYLIST</h1>
+
+    <!-- Playlist Section -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- Spotify Playlist -->
+      <div class="bg-red-700 rounded-2xl p-4 flex flex-col">
+        <div class="flex items-center mb-4">
+          <img src="./images/mmusic.jpg" alt="Marvel Music"
+            class="w-24 h-24 bg-black p-2 rounded-lg">
+          <div class="ml-4">
+            <h2 class="text-xl font-bold">Marvel Music</h2>
+            <p class="text-sm text-gray-200">Preview · Marvel Music</p>
+            <button class="mt-2 px-3 py-1 bg-white text-red-600 text-xs rounded">Save on Spotify</button>
+          </div>
+        </div>
+
+        <!-- Playlist Songs -->
+        <div class="flex-1 overflow-y-auto">
+          <ul class="space-y-2">
+            <li class="flex justify-between border-b border-red-600 pb-1">
+              <span>Coda · Hans Zimmer</span>
+              <span class="text-sm">04:40</span>
+            </li>
+            <li class="flex justify-between border-b border-red-600 pb-1">
+              <span>You Did Good · Alan Silvestri</span>
+              <span class="text-sm">01:57</span>
+            </li>
+            <li class="flex justify-between border-b border-red-600 pb-1">
+              <span>Avengers: Age of Ultron Title · Brian Tyler</span>
+              <span class="text-sm">00:43</span>
+            </li>
+            <li class="flex justify-between border-b border-red-600 pb-1">
+              <span>Main on End · Alan Silvestri</span>
+              <span class="text-sm">03:11</span>
+            </li>
+            <li class="flex justify-between">
+              <span>Just A Girl · No Doubt</span>
+              <span class="text-sm">03:29</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Play Button -->
+        <div class="flex justify-end mt-4">
+          <button class="bg-white text-red-600 rounded-full p-3">
+            
+          </button>
+        </div>
+      </div>
+
+      <!-- Apple Music Playlist -->
+      <div class="bg-gray-100 rounded-2xl p-6">
+        <div class="flex items-center mb-4">
+          <img src="./images/music.webp" alt="Marvel Music Cover"
+            class="w-32 h-32 rounded-lg shadow">
+          <div class="ml-4">
+            <h2 class="text-black font-bold">Marvel Music</h2>
+            <p class="text-sm text-gray-600">Disney</p>
+            <button class="mt-3 bg-red-600 text-white px-4 py-2 rounded-lg text-sm">▶ Play</button>
+          </div>
+        </div>
+
+        <!-- Song List -->
+        <ul class="space-y-3 text-gray-700">
+          <li>The Fantastic Four: First Steps · Michael Giacchino</li>
+          <li>Thunderbolts* · Son Lux</li>
+          <li>The Avengers · Alan Silvestri</li>
+          <li>Captain America · Henry Jackman</li>
+          <li>Ironheart (Riri's Theme) · Dara Taylor</li>
+        </ul>
+
+        <p class="mt-6 text-red-600 text-sm font-medium">
+          <a href="#">View in Apple Music →</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+
+
+  
+
+</body>
+
+<!-- upcoming section -->
+
+<div class="spiderman">
+  <h3 class=" bold ms-40 text-[40px] text-white mt-10 mb-4 text-2xl font-extrabold mb-6">UPCOMING MOVIE</h3>
+      <div class="flex justify-center mt">
+        <video controls autoplay muted loop >
+          <source src="./images/SPIDER-MAN_ BRAND NEW DAY - Tom Holland New Suit Reveal.mp4" type="video/mp4">
+          <source src="video.webm" type="video/webm">
+        </video>
+      </div>
+</div>
+
+
+
+<body class="bg-black text-gray-300 font-sans">
+
+  <!-- Footer -->
+  <footer class="bg-neutral-900 py-10">
+    <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-4 gap-8">
+
+      <!-- Logo -->
+      <div>
+        <img src="./images/marvel logo.png" alt="Marvel Logo" class="w-24 mb-4">
+      </div>
+
+      <!-- About Links -->
+      <div>
+        <ul class="space-y-2 text-sm">
+          <li><a href="#" class="hover:text-white">ABOUT MARVEL</a></li>
+          <li><a href="#" class="hover:text-white">HELP/FAQS</a></li>
+          <li><a href="#" class="hover:text-white">CAREERS</a></li>
+          <li><a href="#" class="hover:text-white">INTERNSHIPS</a></li>
+        </ul>
+      </div>
+
+      <!-- Other Links -->
+      <div>
+        <ul class="space-y-2 text-sm">
+          <li><a href="#" class="hover:text-white">ADVERTISING</a></li>
+          <li><a href="#" class="hover:text-white">DISNEY+</a></li>
+          <li><a href="#" class="hover:text-white">MARVELHQ.COM</a></li>
+          <li><a href="#" class="hover:text-white">REDEEM DIGITAL COMICS</a></li>
+        </ul>
+      </div>
+
+      <!-- Marvel Unlimited -->
+      <div>
+        <div class="flex items-center space-x-3 mb-2">
+          <img src="./images/ultimated logo.png" alt="Marvel Unlimited"
+            class="w-12 h-12">
+          <div>
+            <p class="text-white font-semibold text-sm">MARVEL UNLIMITED</p>
+            <p class="text-xs text-gray-400">Access Over 30,000+ Digital Comics</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Divider -->
+    <div class="border-t border-gray-700 mt-8 pt-6">
+      <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between">
+
+        <!-- Social Icons -->
+        <div class="flex space-x-5 text-lg mb-4 md:mb-0">
+          <a href="#" class="hover:text-white"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="hover:text-white"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="hover:text-white"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="hover:text-white"><i class="fab fa-tumblr"></i></a>
+          <a href="#" class="hover:text-white"><i class="fab fa-youtube"></i></a>
+          <a href="#" class="hover:text-white"><i class="fab fa-snapchat"></i></a>
+          <a href="#" class="hover:text-white"><i class="fab fa-pinterest"></i></a>
+          <a href="#" class="hover:text-white"><i class="fab fa-twitch"></i></a>
+          <a href="#" class="hover:text-white"><i class="fab fa-tiktok"></i></a>
+        </div>
+
+        <!-- Bottom Links -->
+        <div class="text-xs text-gray-400 text-center md:text-right space-x-3">
+          <a href="#" class="hover:text-white">Terms of Use</a>
+          <a href="#" class="hover:text-white">Privacy Policy</a>
+          <a href="#" class="hover:text-white">Addendum to the Global Privacy Policy</a>
+          <a href="#" class="hover:text-white">Interest-Based Ads</a>
+          <a href="#" class="hover:text-white">License Agreement</a>
+          <span>©2025 MARVEL</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+<!-- Script -->
+<script>
+  const menuBtn = document.getElementById("menu-btn");
+  const menu = document.getElementById("menu");
+
+  menuBtn.addEventListener("click", () => {
+    menu.classList.toggle("hidden");
+  });
+
+  function toggleSound() {
+    const video = document.getElementById("heroVideo");
+    video.muted = !video.muted;
+  }
+</script>
+
+</html>
